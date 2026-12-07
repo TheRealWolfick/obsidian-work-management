@@ -1,0 +1,13 @@
+# Obsidian's per-device state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.obsidian/hotkeys.json
+.trash/
+
+# Installed plugin code (install the plugins from Obsidian); keep their settings
+.obsidian/plugins/*/*
+!.obsidian/plugins/*/data.json
+
+# Backups written by maintenance scripts
+90. Templater/Backups/
