@@ -61,6 +61,7 @@ You need **Obsidian 1.9 or later** (for Bases), in light mode.
    | **Dataview** | Drawing the pages (homepage, task page, headers, tables) |
    | **Buttons** | The notebook action buttons on the homepage |
    | **Homepage** | Opening the homepage at startup |
+   | **Banners** (optional) | The picture across the top of the homepage |
 
    Their settings are already in `.obsidian/plugins/…`, so once enabled they're set up: Templater's commands and startup scripts are registered, Dataview JavaScript is on, and the homepage opens in Reading view.
 4. **Restart Obsidian.** The startup scripts (task statistics, Reading view for task pages, button icons, daily note cursor) start with Obsidian.
@@ -212,6 +213,7 @@ The task name must match the task page's `title` (normally the folder name). Any
 ## Customising
 
 - **Homepage links and buttons**: edit `0. Directory/config.md`. `quick-link::` and `quick-link2::` take note paths; `action::`, `action-2::`, `action-3::` take Buttons ids defined in `90. Templater/Templates/Buttons/Homepage Buttons.md`.
+- **Homepage banner**: the picture is `0. Directory/attachments/homepage-banner.jpg`, set by `banner:` in the homepage's properties (`banner_y` moves it up or down). Replace the file or point `banner:` at another picture.
 - **Colours and look**: everything is in `.obsidian/snippets/paper.css`. The palette is at the top (`--paper-accent` and friends).
 - **Folder colours** in the file explorer: section 15 of `paper.css`. Folders take the colour of their root folder by number; copy an "exact" line to give a root its own colour.
 - **Folder names**: the scripts use the names in this repo (`1. Daily Notes`, `2. Ongoing Tasks`, `3. Meetings`, `80. Data Warehouse/Contacts`, …). If you rename one, search the `90. Templater` folder for the old name and replace it.
