@@ -166,7 +166,15 @@ function isoDate(value) {
 }
 
 function displayDate(iso) {
-    return iso ? moment(iso, "YYYY-MM-DD").format("D MMM YYYY") : "";
+    if (!iso) return "";
+    const d = moment(iso, "YYYY-MM-DD");
+    return d.format(d.year() === moment().year() ? "D MMM" : "D MMM YY");
+}
+
+/** Due date as shown on its pill: "Fri 11 Dec", with the year when it isn't this year */
+function dueLabel(iso) {
+    const d = moment(iso, "YYYY-MM-DD");
+    return d.format(d.year() === moment().year() ? "ddd D MMM" : "D MMM YYYY");
 }
 
 function dmy(iso) {
@@ -365,10 +373,8 @@ function dueButton(row) {
     let due = row.due;
     const el = dv.el("span", "", { cls: "task-button task-due-button" });
     const paint = () => {
-        el.textContent = due ? dmy(due) : "Set Date";
-        el.style.backgroundColor = due ? "#17a2b8" : "#e9ecef";
-        el.style.color = due ? "#ffffff" : "#6c757d";
-        el.style.minWidth = "80px";
+        el.textContent = due ? dueLabel(due) : "Set date";
+        el.toggleClass("is-empty", !due);
         el.title = `Current due date: ${due || "None"}. Click to change.`;
     };
     paint();
@@ -550,6 +556,11 @@ function editButton(row) {
 }
 
 function dueCell(r) {
+    const closed = r.status === "x" || r.status === "X" || r.status === "-";
+    if (closed) {
+        // finished or skipped: just the date, if there was one
+        return r.due ? `<span class="nb-faint">${dueLabel(r.due)}</span>` : `<span class="nb-faint">—</span>`;
+    }
     const wrap = dv.container.createSpan({ cls: "nb-due-cell" });
     wrap.appendChild(dueButton(r));
     if (r.timeLeft) wrap.createSpan({ cls: `nb-due-left${r.overdue ? " is-overdue" : ""}`, text: r.timeLeft });
