@@ -1,0 +1,1 @@
+<%* await tp.user.updateTaskStats(tp, { watch: true, quiet: true }) %>

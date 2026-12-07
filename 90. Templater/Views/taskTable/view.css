@@ -1,0 +1,59 @@
+/* Task table (90. Templater/Views/taskTable/view.js): "Choose tasks" bar and dialog.
+   The table itself is styled by paper.css. */
+
+.tt-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  text-indent: 0;
+}
+
+.tt-filter-text {
+  margin-right: 4px;
+}
+
+.tt-filter-button {
+  font-size: var(--font-ui-small);
+  height: auto;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.tt-filter-reset {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  text-decoration: underline;
+  color: var(--text-muted);
+}
+
+.tt-choose-quick {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tt-choose-list {
+  max-height: 360px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.tt-choose-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tt-choose-row:hover {
+  background: var(--background-modifier-hover);
+}

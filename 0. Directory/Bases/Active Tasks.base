@@ -1,0 +1,132 @@
+filters:
+  and:
+    - file.inFolder("2. Ongoing Tasks")
+    - or:
+        - type == "Dashboard"
+        - type == "dashboard"
+formulas:
+  task: file.folder.split("/")[2]
+  state: file.folder.split("/")[1]
+properties:
+  formula.task:
+    displayName: Task
+  formula.state:
+    displayName: State
+  created_on:
+    displayName: Created
+  closed_on:
+    displayName: Closed
+  days-open:
+    displayName: Days open
+  outstanding-tasks:
+    displayName: Outstanding
+  events:
+    displayName: Events
+  documents:
+    displayName: Documents
+  last-activity:
+    displayName: Last activity
+  days-since-activity:
+    displayName: Days idle
+  stakeholders:
+    displayName: Stakeholders
+  awaiting:
+    displayName: Awaiting
+  purchase-orders:
+    displayName: Purchase orders
+  quotes:
+    displayName: Quotes
+  links:
+    displayName: Links
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - formula.state == "Active"
+    order:
+      - file.name
+      - outstanding-tasks
+      - days-open
+      - last-activity
+      - days-since-activity
+      - stakeholders
+      - awaiting
+      - documents
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Awaiting others
+    filters:
+      and:
+        - formula.state == "Active"
+        - "!awaiting.isEmpty()"
+    order:
+      - file.name
+      - awaiting
+      - days-since-activity
+      - stakeholders
+    sort:
+      - property: days-since-activity
+        direction: DESC
+  - type: table
+    name: Stalled (14+ days idle)
+    filters:
+      and:
+        - formula.state == "Active"
+        - note["days-since-activity"] >= 14
+    order:
+      - file.name
+      - days-since-activity
+      - last-activity
+      - outstanding-tasks
+      - awaiting
+    sort:
+      - property: days-since-activity
+        direction: DESC
+  - type: table
+    name: Purchasing
+    filters:
+      and:
+        - formula.state == "Active"
+        - or:
+            - '!note["purchase-orders"].isEmpty()'
+            - "!quotes.isEmpty()"
+    order:
+      - file.name
+      - purchase-orders
+      - quotes
+      - awaiting
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Closed
+    filters:
+      and:
+        - formula.state == "Closed"
+    order:
+      - file.name
+      - created_on
+      - closed_on
+      - days-open
+      - outstanding-tasks
+      - events
+    sort:
+      - property: closed_on
+        direction: DESC
+  - type: table
+    name: All
+    groupBy:
+      property: formula.state
+      direction: ASC
+    order:
+      - file.name
+      - outstanding-tasks
+      - days-open
+      - last-activity
+      - stakeholders
+    sort:
+      - property: file.name
+        direction: ASC

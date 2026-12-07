@@ -1,0 +1,72 @@
+filters:
+  and:
+    - file.inFolder("3. Meetings")
+    - type == "meeting"
+formulas:
+  group: file.folder.split("/")[1]
+  date: file.name.slice(0, 10)
+properties:
+  formula.group:
+    displayName: Group
+  formula.date:
+    displayName: Date
+  file.name:
+    displayName: Meeting
+  description:
+    displayName: Type
+  linked-to-tasks:
+    displayName: Tasks
+  meeting-attendees:
+    displayName: Attendees
+views:
+  - type: table
+    name: Recent
+    order:
+      - file.name
+      - formula.group
+      - description
+      - linked-to-tasks
+      - meeting-attendees
+    sort:
+      - property: file.name
+        direction: DESC
+    limit: 50
+  - type: table
+    name: This week
+    filters:
+      and:
+        - date(file.name.slice(0, 10)) >= today() - "7d"
+    order:
+      - file.name
+      - formula.group
+      - description
+      - linked-to-tasks
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: By group
+    groupBy:
+      property: formula.group
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - linked-to-tasks
+      - meeting-attendees
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Not linked to a task
+    filters:
+      or:
+        - '!note["linked-to-tasks"]'
+        - note["linked-to-tasks"].isEmpty()
+    order:
+      - file.name
+      - formula.group
+      - description
+    sort:
+      - property: file.name
+        direction: DESC

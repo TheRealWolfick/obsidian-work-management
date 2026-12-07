@@ -1,0 +1,349 @@
+/* Inbox card (90. Templater/Views/inbox/view.js); matches the task cards */
+
+.ib-card {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background: var(--background-primary);
+  padding: 14px 16px;
+  margin: 6px 0 14px;
+  text-align: left;
+  text-indent: 0;
+}
+
+.ib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ib-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15em;
+  font-weight: 650;
+}
+
+.ib-count:not(:empty) {
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.ib-tools,
+.ib-controls,
+.ib-bulk,
+.ib-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ib-card button {
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.ib-controls {
+  margin-top: 12px;
+  gap: 10px;
+}
+
+.ib-seg {
+  display: inline-flex;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ib-card .ib-seg button {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 3px 10px;
+  height: auto;
+  color: var(--text-muted);
+}
+
+.ib-card .ib-seg button + button {
+  border-left: 1px solid var(--background-modifier-border);
+}
+
+.ib-card .ib-seg button.is-on {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.ib-search {
+  flex: 1 1 160px;
+  min-width: 140px;
+  max-width: 280px;
+}
+
+.ib-bulk {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  border: 1px solid var(--interactive-accent);
+}
+
+.ib-bulk.is-hidden {
+  display: none;
+}
+
+.ib-bulk-count {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.ib-card .ib-link {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
+.ib-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ib-group {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ib-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+}
+
+.ib-date {
+  font-weight: 650;
+}
+
+.ib-date p,
+.ib-text p {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+  line-height: inherit;
+}
+
+.ib-date a {
+  text-decoration: none;
+}
+
+.ib-age {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.ib-age.is-old {
+  color: var(--color-orange);
+}
+
+.ib-card .ib-task-chip {
+  margin-left: auto;
+  height: auto;
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--interactive-accent);
+  background: transparent;
+  box-shadow: none;
+  color: var(--interactive-accent);
+  font-size: var(--font-ui-smaller);
+  cursor: pointer;
+}
+
+.ib-card .ib-task-chip:hover {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.ib-card .ib-task-chip.is-none {
+  border-color: var(--background-modifier-border);
+  color: var(--text-faint);
+}
+
+.ib-group-count {
+  min-width: 1.5em;
+  text-align: right;
+}
+
+.ib-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+}
+
+.ib-item + .ib-item {
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.ib-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.ib-card .ib-kind {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  flex: 0 0 auto;
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.ib-item.is-task .ib-kind {
+  color: var(--interactive-accent);
+}
+
+.ib-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ib-text {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.ib-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.ib-meta:empty {
+  display: none;
+}
+
+.ib-badge {
+  font-size: var(--font-ui-smaller);
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+.ib-badge.is-late,
+.ib-pr-extreme {
+  color: #fff;
+  background: #f44336;
+  border-color: #f44336;
+}
+
+.ib-pr-high {
+  color: #fff;
+  background: #ff9800;
+  border-color: #ff9800;
+}
+
+.ib-pr-medium {
+  color: #000;
+  background: #ffeb3b;
+  border-color: #ffeb3b;
+}
+
+.ib-pr-low {
+  color: #fff;
+  background: #4caf50;
+  border-color: #4caf50;
+}
+
+.ib-actions {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+/* Keep rows calm: secondary actions show on hover (always on touch screens) */
+@media (hover: hover) {
+  .ib-actions button:not(.ib-send) {
+    opacity: 0.35;
+    transition: opacity 0.15s;
+  }
+  .ib-item:hover .ib-actions button,
+  .ib-actions button:focus-visible,
+  .ib-actions button.is-armed {
+    opacity: 1;
+  }
+}
+
+.ib-card .ib-send {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ib-card .ib-delete.is-armed {
+  background: var(--text-error);
+  color: #fff;
+  border-color: var(--text-error);
+}
+
+.ib-muted {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.ib-empty {
+  padding: 18px;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 8px;
+}
+
+/* Task picker (uses the task-modal styles from tasksList.css) */
+.ib-picker-list {
+  max-height: 320px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.ib-picker-item {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ib-picker-item:hover,
+.ib-picker-item.is-active {
+  background: var(--background-modifier-hover);
+}
+
+@media (max-width: 700px) {
+  .ib-item {
+    flex-wrap: wrap;
+  }
+  .ib-actions {
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 36px;
+  }
+}

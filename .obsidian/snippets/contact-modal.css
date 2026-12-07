@@ -1,0 +1,150 @@
+/* New contact form (90. Templater/Scripts/addNewContact.js)
+   The form uses Obsidian's settings rows, so it works without this file.
+   This adds width, tighter spacing, full-width inputs and error styling. */
+
+.modal.contact-modal {
+  width: min(600px, 94vw);
+}
+
+.contact-modal .modal-content {
+  padding-top: var(--size-4-1);
+}
+
+/* Section headings: Details / Contact / Other */
+.contact-modal .setting-item-heading {
+  padding-top: var(--size-4-4);
+  padding-bottom: var(--size-4-1);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.contact-modal .setting-item-heading:first-of-type {
+  padding-top: 0;
+}
+
+/* Field rows: label column on the left, input fills the rest */
+.contact-modal .contact-modal-field {
+  padding: var(--size-4-2) 0;
+  border-top: none;
+  align-items: flex-start;
+}
+
+.contact-modal .contact-modal-field .setting-item-info {
+  flex: 0 0 140px;
+  margin-inline-end: var(--size-4-3);
+  padding-top: var(--size-2-3);
+}
+
+.contact-modal .contact-modal-field .setting-item-control {
+  flex: 1 1 auto;
+}
+
+.contact-modal .contact-modal-field input[type="text"] {
+  width: 100%;
+}
+
+/* Errors appear under the label */
+.contact-modal .contact-modal-error {
+  display: block;
+  margin-top: var(--size-2-1);
+  color: var(--text-error);
+  font-size: var(--font-ui-smaller);
+}
+
+.contact-modal .contact-modal-error:empty {
+  display: none;
+}
+
+.contact-modal input.is-invalid {
+  border-color: var(--text-error);
+  box-shadow: 0 0 0 1px var(--text-error);
+}
+
+/* Buttons row, right-aligned */
+.contact-modal .contact-modal-buttons {
+  border-top: 1px solid var(--background-modifier-border);
+  margin-top: var(--size-4-3);
+  padding-top: var(--size-4-3);
+}
+
+.contact-modal .contact-modal-buttons .setting-item-info {
+  display: none;
+}
+
+.contact-modal .contact-modal-buttons .setting-item-control {
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+}
+
+/* Narrow screens (phone): label above input */
+@media (max-width: 520px) {
+  .contact-modal .contact-modal-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--size-2-2);
+  }
+
+  .contact-modal .contact-modal-field .setting-item-info {
+    flex: none;
+    padding-top: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Quick capture (quickCapture.js) and Task details (editTaskDetails.js)
+   Both forms set their own layout; these rules tidy spacing and focus. */
+
+.qc-modal .setting-item,
+.task-details-modal .setting-item {
+  padding: var(--size-4-2) 0;
+  border-top: none;
+}
+
+.qc-modal .qc-hint {
+  margin-top: var(--size-2-1);
+  font-size: var(--font-ui-smaller);
+}
+
+.qc-modal .qc-buttons,
+.task-details-modal .setting-item:last-child {
+  border-top: 1px solid var(--background-modifier-border);
+  margin-top: var(--size-4-2);
+  padding-top: var(--size-4-3);
+}
+
+.qc-modal .qc-buttons .setting-item-info,
+.task-details-modal .setting-item:last-child .setting-item-info {
+  display: none;
+}
+
+.qc-modal .qc-buttons .setting-item-control,
+.task-details-modal .setting-item:last-child .setting-item-control {
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+}
+
+.task-details-modal .setting-item-description {
+  font-size: var(--font-ui-smaller);
+}
+
+/* List fields: highlight the whole box when typing in it */
+.task-details-modal .nb-chips:focus-within {
+  border-color: var(--interactive-accent) !important;
+  box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+
+.task-details-modal .nb-chip button:hover {
+  color: var(--text-error) !important;
+}
+
+@media (max-width: 520px) {
+  .qc-modal .setting-item:not(.qc-buttons),
+  .task-details-modal .setting-item:not(:last-child) {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: var(--size-2-2);
+  }
+  .qc-modal .setting-item-info,
+  .task-details-modal .setting-item-info {
+    flex: none !important;
+  }
+}
