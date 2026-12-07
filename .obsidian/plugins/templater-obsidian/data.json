@@ -1,0 +1,58 @@
+{
+  "command_timeout": 5,
+  "templates_folder": "90. Templater/Templates",
+  "templates_pairs": [
+    [
+      "",
+      ""
+    ]
+  ],
+  "trigger_on_file_creation": true,
+  "auto_jump_to_cursor": true,
+  "enable_system_commands": false,
+  "shell_path": "",
+  "user_scripts_folder": "90. Templater/Scripts",
+  "enable_folder_templates": false,
+  "folder_templates": [
+    {
+      "folder": "",
+      "template": ""
+    }
+  ],
+  "enable_file_templates": false,
+  "file_templates": [
+    {
+      "regex": ".*",
+      "template": ""
+    }
+  ],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [
+    "90. Templater/Templates/Function Calls/addExternalData.md",
+    "90. Templater/Templates/Function Calls/addFileList.md",
+    "90. Templater/Templates/Function Calls/addNewContact.md",
+    "90. Templater/Templates/Function Calls/addNewEventSelectDate.md",
+    "90. Templater/Templates/Function Calls/addNewEventToday.md",
+    "90. Templater/Templates/Function Calls/addNewMeeting.md",
+    "90. Templater/Templates/Function Calls/closeActiveTask.md",
+    "90. Templater/Templates/Function Calls/createNewActiveTask.md",
+    "90. Templater/Templates/Function Calls/createTaskNote.md",
+    "90. Templater/Templates/Function Calls/editFileList.md",
+    "90. Templater/Templates/Function Calls/editTaskDetails.md",
+    "90. Templater/Templates/Function Calls/insertTaskNote.md",
+    "90. Templater/Templates/Function Calls/linkMeetingTask.md",
+    "90. Templater/Templates/Function Calls/quickCapture.md",
+    "90. Templater/Templates/Function Calls/reopenClosedTask.md",
+    "90. Templater/Templates/Function Calls/sendLineToTask.md",
+    "90. Templater/Templates/Function Calls/sendLinesToMeeting.md",
+    "90. Templater/Templates/Function Calls/setActiveMeeting.md",
+    "90. Templater/Templates/Function Calls/setActiveTask.md",
+    "90. Templater/Templates/Function Calls/updateTaskStats.md"
+  ],
+  "startup_templates": [
+    "90. Templater/Templates/Function Calls/startupTaskStats.md",
+    "90. Templater/Templates/Function Calls/startupViewMode.md"
+  ],
+  "intellisense_render": 1
+}

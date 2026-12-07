@@ -1,0 +1,11 @@
+{
+  "cssTheme": "",
+  "theme": "moonstone",
+  "enabledCssSnippets": [
+    "paper",
+    "contact-modal"
+  ],
+  "accentColor": "#2F6F6A",
+  "baseFontSize": 14,
+  "showRibbon": true
+}

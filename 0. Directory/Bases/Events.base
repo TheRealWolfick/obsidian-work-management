@@ -1,0 +1,55 @@
+filters:
+  and:
+    - file.inFolder("2. Ongoing Tasks")
+    - type == "event"
+formulas:
+  task: file.folder.split("/")[2]
+  state: file.folder.split("/")[1]
+properties:
+  file.name:
+    displayName: Event
+  formula.task:
+    displayName: Task
+  formula.state:
+    displayName: State
+views:
+  - type: table
+    name: Recently edited
+    filters:
+      and:
+        - formula.state == "Active"
+        - file.mtime >= now() - "14d"
+    order:
+      - file.name
+      - formula.task
+      - description
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Active by task
+    filters:
+      and:
+        - formula.state == "Active"
+        - skip != true
+    groupBy:
+      property: formula.task
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - stakeholders
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: All events
+    order:
+      - file.name
+      - formula.task
+      - formula.state
+      - description
+    sort:
+      - property: file.name
+        direction: DESC

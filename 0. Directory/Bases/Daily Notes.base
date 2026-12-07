@@ -1,0 +1,47 @@
+formulas:
+  task: file.folder.split("/")[2]
+  group: file.folder.split("/")[1]
+properties:
+  formula.task:
+    displayName: Task
+  formula.group:
+    displayName: Group
+views:
+  - type: table
+    name: Meetings on this day
+    filters:
+      and:
+        - file.inFolder("3. Meetings")
+        - type == "meeting"
+        - file.name.startsWith(this.file.name)
+    order:
+      - file.name
+      - formula.group
+      - linked-to-tasks
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Events on this day
+    filters:
+      and:
+        - file.inFolder("2. Ongoing Tasks")
+        - type == "event"
+        - file.name == this.file.name
+    order:
+      - formula.task
+      - description
+    sort:
+      - property: formula.task
+        direction: ASC
+  - type: table
+    name: Daily notes
+    filters:
+      and:
+        - file.inFolder("1. Daily Notes")
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: DESC

@@ -1,0 +1,49 @@
+filters:
+  and:
+    - file.inFolder("80. Data Warehouse/Contacts")
+    - type == "contact"
+properties:
+  file.name:
+    displayName: Contact
+views:
+  - type: table
+    name: All contacts
+    order:
+      - file.name
+      - company
+      - role
+      - department
+      - email
+      - mobile
+      - landline
+      - ext
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By company
+    groupBy:
+      property: company
+      direction: ASC
+    order:
+      - file.name
+      - role
+      - email
+      - mobile
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Missing email or mobile
+    filters:
+      or:
+        - "!email"
+        - "!mobile"
+    order:
+      - file.name
+      - company
+      - email
+      - mobile
+    sort:
+      - property: file.name
+        direction: ASC
