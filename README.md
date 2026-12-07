@@ -6,6 +6,23 @@ A ready-to-use Obsidian vault for keeping track of your work. Each piece of work
 
 > Screenshots are mock-ups made from the vault's own styles and sample data.
 
+## What's what
+
+| Page | What it's for |
+|---|---|
+| **Homepage** | Your starting point: every active task, the inbox of things not yet sorted, this week's meetings, and all open actions. |
+| **Active task** | One page per piece of work. Shows its details, notes by date, meeting notes, files and its actions. |
+| **Event** | A dated note inside a task, such as a site visit or a phone call. It holds that day's notes and any actions that came out of it. |
+| **Action** | A to-do inside an event, with a status (Todo, In progress, Done, Skipped), priority, due date and the meeting groups it belongs to. |
+| **Meeting** | Notes from a meeting, kept in a meeting group (such as "Capital Works"). One meeting can cover several tasks. |
+| **Daily note** | Your scratch pad for the day, where you capture everything before sending it on. |
+
+**Action lists** show the same actions in three places:
+
+- **Task page**: that task's actions. Filter by status or priority, and click to change status, priority or due date.
+- **Homepage, Outstanding tasks**: open actions across all tasks, grouped by task. **Choose tasks…** hides the ones you don't need.
+- **Meeting**: open actions tagged with that meeting's group, so you can run through them in the meeting.
+
 ## Install
 
 1. Download this repo (**Code → Download ZIP**), unzip it, and open the folder in Obsidian with **Open folder as vault**.

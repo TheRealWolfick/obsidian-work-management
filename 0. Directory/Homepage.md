@@ -5,7 +5,7 @@ cssclasses:
   - home-page
 tags:
 banner: "![[homepage-banner.jpg]]"
-banner_y: 0.52
+banner_y: 0.52667
 ---
 ```dataviewjs
 await dv.view("90. Templater/Views/homepage", { part: "top" })
